@@ -3,409 +3,168 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Automotive AI Daily Briefing — 2026-12-01</title>
+<title>Automotive AI Daily Briefing | 2026-12-02</title>
 <style>
-  :root{
-    --bg:#f4f6f9;
-    --card:#ffffff;
-    --ink:#16203a;
-    --ink-soft:#4a566f;
-    --ink-faint:#6b7791;
-    --rule:#dde3ec;
-    --shadow:0 1px 2px rgba(16,32,64,.06),0 6px 18px rgba(16,32,64,.06);
-    --bottom-bg:#f0fdf9;
-    --bottom-line:#0f766e;
-    --bottom-ink:#0b5c55;
-    --top-bg:#fff7ed;
-    --top-line:#c2410c;
-    --top-ink:#9a3412;
-    --talk-bg:#eef4ff;
-    --talk-line:#1a3a6c;
-    --badge-bg:#fef3c7;
-    --badge-ink:#92400e;
-    --unconf-bg:#fee2e2;
-    --unconf-ink:#991b1b;
-    --c-market:#b45309;
-    --c-tech:#0e7490;
-    --c-comp:#b91c1c;
-    --c-cox:#1a3a6c;
-    --c-mktg:#6d28d9;
-    --c-ai:#047857;
-  }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#0d1117;
-      --card:#161b25;
-      --ink:#e7ecf5;
-      --ink-soft:#aab6ca;
-      --ink-faint:#8795ad;
-      --rule:#283040;
-      --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);
-      --bottom-bg:#0b2b27;
-      --bottom-line:#2dd4bf;
-      --bottom-ink:#99f6e4;
-      --top-bg:#2e1a0c;
-      --top-line:#fb923c;
-      --top-ink:#fed7aa;
-      --talk-bg:#13203a;
-      --talk-line:#7aa7f0;
-      --badge-bg:#422006;
-      --badge-ink:#fcd34d;
-      --unconf-bg:#3f1416;
-      --unconf-ink:#fca5a5;
-      --c-market:#f59e0b;
-      --c-tech:#22d3ee;
-      --c-comp:#f87171;
-      --c-cox:#7aa7f0;
-      --c-mktg:#c4b5fd;
-      --c-ai:#34d399;
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#0d1117;
-    --card:#161b25;
-    --ink:#e7ecf5;
-    --ink-soft:#aab6ca;
-    --ink-faint:#8795ad;
-    --rule:#283040;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);
-    --bottom-bg:#0b2b27;
-    --bottom-line:#2dd4bf;
-    --bottom-ink:#99f6e4;
-    --top-bg:#2e1a0c;
-    --top-line:#fb923c;
-    --top-ink:#fed7aa;
-    --talk-bg:#13203a;
-    --talk-line:#7aa7f0;
-    --badge-bg:#422006;
-    --badge-ink:#fcd34d;
-    --unconf-bg:#3f1416;
-    --unconf-ink:#fca5a5;
-    --c-market:#f59e0b;
-    --c-tech:#22d3ee;
-    --c-comp:#f87171;
-    --c-cox:#7aa7f0;
-    --c-mktg:#c4b5fd;
-    --c-ai:#34d399;
-  }
-
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    font-size:16px;
-    line-height:1.55;
-  }
-  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-
-  header.masthead{
-    background:linear-gradient(135deg,#0b1f3a 0%,#1a3a6c 100%);
-    color:#fff;
-  }
-  .masthead-inner{
-    max-width:1180px;margin:0 auto;padding:26px 16px 24px;
-    display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;
-  }
-  .masthead h1{margin:0;font-size:1.6rem;line-height:1.25;letter-spacing:-.01em}
-  .masthead .date{margin:6px 0 0;font-size:.95rem;color:#c3d4ef}
-  #themeToggle{
-    flex:0 0 auto;
-    background:rgba(255,255,255,.12);
-    color:#fff;
-    border:1px solid rgba(255,255,255,.35);
-    border-radius:999px;
-    padding:7px 15px;
-    font-size:.82rem;
-    font-weight:600;
-    cursor:pointer;
-    font-family:inherit;
-  }
-  #themeToggle:hover{background:rgba(255,255,255,.22)}
-  #themeToggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
-
-  main{padding:24px 0 10px}
-
-  .bottomline,.callout{
-    background:var(--card);
-    border-radius:10px;
-    box-shadow:var(--shadow);
-    padding:16px 18px;
-    margin:0 0 20px;
-  }
-  .bottomline{
-    background:var(--bottom-bg);
-    border-left:5px solid var(--bottom-line);
-  }
-  .bottomline .kicker{color:var(--bottom-ink)}
-  .bottomline p{margin:8px 0 0;color:var(--ink);font-size:1.02rem}
-  .callout.top{
-    background:var(--top-bg);
-    border-left:5px solid var(--top-line);
-  }
-  .callout.top .kicker{color:var(--top-ink)}
-  .kicker{
-    margin:0;font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
-  }
-  .callout.top h2{margin:8px 0 6px;font-size:1.22rem;line-height:1.3}
-  .callout.top h2 a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--top-line)}
-  .callout.top h2 a:hover{color:var(--top-ink)}
-  .callout.top p{margin:0 0 8px;color:var(--ink-soft)}
-
-  section.cat{margin:28px 0 0}
-  section.cat > h2{
-    margin:0 0 14px;
-    font-size:.86rem;
-    font-weight:800;
-    letter-spacing:.12em;
-    text-transform:uppercase;
-    color:var(--ink);
-    border-left:6px solid var(--rule);
-    padding:3px 0 3px 12px;
-  }
-  #automotive-market > h2{border-left-color:var(--c-market)}
-  #retail-tech > h2{border-left-color:var(--c-tech)}
-  #competitor-watch > h2{border-left-color:var(--c-comp)}
-  #cox-ecosystem > h2{border-left-color:var(--c-cox)}
-  #marketing > h2{border-left-color:var(--c-mktg)}
-  #ai-technology > h2{border-left-color:var(--c-ai)}
-
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:16px;
-  }
-  article.card{
-    background:var(--card);
-    border:1px solid var(--rule);
-    border-radius:10px;
-    box-shadow:var(--shadow);
-    padding:16px 17px;
-    display:flex;
-    flex-direction:column;
-    gap:9px;
-  }
-  article.card h3{margin:0;font-size:1.05rem;line-height:1.35}
-  article.card h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
-  article.card h3 a:hover{border-bottom-color:currentColor}
-  article.card h3 a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-  article.card p{margin:0;color:var(--ink-soft);font-size:.95rem}
-  .means{
-    font-style:italic;
-    color:var(--ink);
-    border-top:1px dashed var(--rule);
-    padding-top:9px;
-    font-size:.94rem;
-  }
-  .means strong{font-style:normal}
-  .talk{
-    background:var(--talk-bg);
-    border-left:4px solid var(--talk-line);
-    border-radius:6px;
-    padding:9px 11px;
-    font-style:italic;
-    font-size:.92rem;
-    color:var(--ink);
-  }
-  .talk strong{font-style:normal;font-weight:700}
-  .meta{
-    margin-top:auto;
-    font-size:.8rem;
-    color:var(--ink-faint);
-    letter-spacing:.01em;
-  }
-  .tags{display:flex;flex-wrap:wrap;gap:7px}
-  .badge,.unconf{
-    display:inline-block;
-    font-size:.7rem;
-    font-weight:800;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-    padding:3px 9px;
-    border-radius:999px;
-  }
-  .badge{background:var(--badge-bg);color:var(--badge-ink)}
-  .unconf{background:var(--unconf-bg);color:var(--unconf-ink)}
-  .angle{
-    font-size:.9rem;
-    color:var(--ink-soft);
-    border-top:1px dashed var(--rule);
-    padding-top:9px;
-  }
-  .angle strong{color:var(--ink)}
-  .pointer{
-    background:var(--card);
-    border:1px dashed var(--rule);
-    border-radius:10px;
-    padding:13px 16px;
-    font-size:.95rem;
-    color:var(--ink-soft);
-  }
-  .pointer a{color:var(--ink);font-weight:600}
-
-  footer.foot{
-    margin-top:36px;
-    border-top:1px solid var(--rule);
-    padding:20px 0 34px;
-    color:var(--ink-faint);
-    font-size:.86rem;
-  }
-  .foot-inner{max-width:1180px;margin:0 auto;padding:0 16px}
-  @media (max-width:480px){
-    .masthead h1{font-size:1.32rem}
-    .grid{grid-template-columns:1fr}
-  }
+:root{
+  --bg:#f5f7fb; --surface:#ffffff; --text:#14213d; --muted:#4a5568; --line:#d9e0ea;
+  --bl-bg:#fff4e5; --bl-border:#c2410c; --top-bg:#eaf2ff; --top-border:#1d4ed8;
+  --tt-bg:#f0fdf4; --tt-border:#15803d; --link:#1d4ed8; --badge:#14213d; --badge-text:#ffffff;
+  --c-market:#2563eb; --c-retail:#0f766e; --c-comp:#b91c1c; --c-cox:#6d28d9; --c-mkt:#c2410c; --c-ai:#0e7490;
+}
+[data-theme="dark"]{
+  --bg:#0f172a; --surface:#1e293b; --text:#e8eef7; --muted:#b6c2d3; --line:#334155;
+  --bl-bg:#3a2410; --bl-border:#fb923c; --top-bg:#16264a; --top-border:#93b4ff;
+  --tt-bg:#123222; --tt-border:#4ade80; --link:#9dc1ff; --badge:#e8eef7; --badge-text:#0f172a;
+  --c-market:#7fa8ff; --c-retail:#5eead4; --c-comp:#fca5a5; --c-cox:#c4b5fd; --c-mkt:#fdba74; --c-ai:#67e8f9;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55}
+header{background:linear-gradient(135deg,#0b1f3a,#1a3a6c);color:#fff;padding:28px 20px}
+.head-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+header h1{margin:0;font-size:1.7rem;line-height:1.2}
+header p{margin:6px 0 0;color:#dbe6f7}
+#themeToggle{background:transparent;color:#fff;border:1px solid #fff;border-radius:6px;padding:8px 12px;font:inherit;cursor:pointer;white-space:nowrap}
+#themeToggle:focus-visible,a:focus-visible{outline:3px solid #fbbf24;outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 40px}
+.bottom-line{background:var(--bl-bg);border-left:6px solid var(--bl-border);padding:18px 20px;border-radius:6px;margin-bottom:20px}
+.bottom-line h2,.top-story h2{margin:0 0 8px;font-size:1.05rem}
+.bottom-line p{margin:0;max-width:78ch}
+.top-story{background:var(--top-bg);border-left:6px solid var(--top-border);padding:20px;border-radius:6px;margin-bottom:28px}
+.top-label{font-weight:700;font-size:.85rem;color:var(--muted);margin:0 0 6px}
+.top-story h3{margin:0 0 8px;font-size:1.3rem;line-height:1.3}
+section{margin-bottom:30px}
+.cat-head{text-transform:uppercase;letter-spacing:.04em;font-size:1rem;margin:0 0 12px;padding:4px 0 4px 12px;border-left:6px solid}
+.market .cat-head{border-color:var(--c-market)} .retail .cat-head{border-color:var(--c-retail)}
+.comp .cat-head{border-color:var(--c-comp)} .cox .cat-head{border-color:var(--c-cox)}
+.mkt .cat-head{border-color:var(--c-mkt)} .ai .cat-head{border-color:var(--c-ai)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.card h3{margin:0 0 8px;font-size:1.05rem;line-height:1.35}
+a{color:var(--link)}
+.card p,.top-story p{margin:0 0 10px;max-width:78ch}
+.meaning{font-style:italic}
+.meta{font-size:.85rem;color:var(--muted);margin:0}
+.talk{background:var(--tt-bg);border-left:4px solid var(--tt-border);padding:8px 12px;font-style:italic;border-radius:4px;margin:0 0 10px}
+.badge{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--badge);color:var(--badge-text);margin:0 6px 8px 0}
+.badge.unconf{background:transparent;color:var(--text);border:1px dashed var(--text)}
+.note{color:var(--muted);font-style:italic;margin:0}
+footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:18px 20px;font-size:.9rem}
+@media (max-width:600px){header h1{font-size:1.35rem}.head-inner{flex-direction:column}}
 </style>
 </head>
 <body>
-
-<header class="masthead">
-  <div class="masthead-inner">
+<header>
+  <div class="head-inner">
     <div>
-      <h1>&#128663; Automotive AI Daily Briefing</h1>
-      <p class="date">Tuesday, December 1, 2026</p>
+      <h1><span aria-hidden="true">🚗</span> Automotive AI Daily Briefing</h1>
+      <p>Wednesday, December 2, 2026</p>
     </div>
-    <button type="button" id="themeToggle" aria-label="Switch to dark theme">Dark mode</button>
+    <button id="themeToggle" type="button" aria-label="Toggle light and dark theme">Dark mode</button>
   </div>
 </header>
 
-<main class="wrap">
-
-  <div class="bottomline">
-    <p class="kicker">Bottom line</p>
-    <p>Today's news all circles the same customer: the one who has decided not to buy a new car. New-vehicle purchase intent fell nine points with budgets down about $3,000, while CPO and older used appeal climbed &mdash; and Kelley Blue Book chose this morning to ship a tool that meets that customer at the exact moment they're weighing a repair bill against a replacement. Put those two together and the December conversation isn't about moving new metal: it's about owning the keep-or-replace decision with KBB and Xtime, and making sure vAuto is stocked for a buyer whose budget just moved down a tier.</p>
+<main>
+  <div class="bottom-line" role="region" aria-label="Bottom line">
+    <h2>Bottom line</h2>
+    <p>Trust is the product this week. KBB just put a repair or replace decision in front of every shopper with a big repair bill, and a dealer on CBT says AI now picks stores off their reviews, not their ad spend. Sell the handoff: KBB and Xtime catch the customer at the repair moment, VinSolutions follows up, and Dealer.com and reviews make the store the one AI recommends.</p>
   </div>
 
-  <div class="callout top">
-    <p class="kicker">Top story &middot; Cox Automotive Ecosystem</p>
-    <h2><a href="https://www.prnewswire.com/news-releases/kelley-blue-book-launches-new-tool-to-help-drivers-decide-whether-to-repair-or-replace-their-vehicle-302953643.html" target="_blank" rel="noopener noreferrer">Kelley Blue Book launches new tool to help drivers decide whether to repair or replace their vehicle</a></h2>
-    <p>KBB launched the Repair or Replace Advisor on KBB.com. An owner uploads a photo of a repair estimate, or enters their vehicle details, and the tool weighs the repair cost against the vehicle's Kelley Blue Book Value plus other factors, returning a suggestion with the reasoning behind it in seconds. From there the owner can move into ownership resources or start shopping for a replacement. KBB says it will keep refining the methodology as ownership costs and market conditions shift.</p>
-    <p class="means"><strong>What it means for us:</strong> This puts a Cox-branded decision point inside the repair estimate &mdash; the single highest-intent moment in fixed ops. For a dealer running <strong>Xtime</strong>, the service advisor handing over a $4,200 estimate is now having a trade conversation whether the store is ready or not, and the handoff into <strong>KBB Instant Cash Offer</strong> and the <strong>Autotrader</strong> listing is the part they control. Expect questions this week on whether the tool points the customer to their store or just to the market.</p>
-    <div class="talk"><strong>Talk track:</strong> &ldquo;Your advisors are already having the repair-or-replace conversation every day &mdash; the difference now is the customer is having it with KBB on their phone in your waiting room. Let's make sure your Xtime write-up and your Instant Cash Offer are wired together so that decision lands in your used inventory instead of someone else's.&rdquo;</div>
-    <p class="meta">Cox Automotive / Kelley Blue Book, via PR Newswire &middot; December 1, 2026</p>
-  </div>
+  <article class="top-story" aria-labelledby="top-h">
+    <p class="top-label">TOP STORY · Cox Automotive Ecosystem</p>
+    <h3 id="top-h"><a href="https://mediaroom.kbb.com/2026-12-01-Kelley-Blue-Book-Launches-New-Tool-to-Help-Drivers-Decide-Whether-to-Repair-or-Replace-Their-Vehicle" target="_blank" rel="noopener noreferrer">KBB launches a Repair or Replace Advisor on KBB.com</a></h3>
+    <p>Kelley Blue Book's new tool lets a driver snap a photo of a repair estimate, or type in vehicle details, and get a repair or replace answer in seconds. It weighs the repair cost against the car's KBB value, explains the reasoning and points to next steps, including shopping for a replacement. The release does not say how those shoppers get routed to dealers.</p>
+    <p class="meaning">What it means for us: this catches the customer at the exact moment a service visit turns into a sale. Xtime service advisors, KBB Instant Cash Offer and VinSolutions follow-up are the pieces that let the dealer, not the shopper's browser, own that moment.</p>
+    <p class="talk">Talk track: "When your customer gets a big repair quote, KBB is now telling them whether to fix it or trade it, so let's make sure Xtime and Instant Cash Offer put your store in that conversation first."</p>
+    <p class="meta">Kelley Blue Book (Cox Automotive) · Dec 1, 2026</p>
+  </article>
 
-  <section class="cat" id="automotive-market">
-    <h2>Automotive Market</h2>
+  <section class="market" aria-labelledby="h-market">
+    <h2 class="cat-head" id="h-market">Automotive Market</h2>
     <div class="grid">
-
       <article class="card">
-        <div class="tags"><span class="badge">&#128227; Post-worthy</span></div>
-        <h3><a href="https://news.dealershipguy.com/p/new-study-finds-vehicle-purchase-intent-declining-as-affordability-concerns-push-buyers-toward-used" target="_blank" rel="noopener noreferrer">New study finds vehicle purchase intent declining as affordability concerns push buyers toward used cars</a></h3>
-        <p>Simon-Kucher's 2026 Automotive Study found 70% of US respondents intend to buy new, down about nine points year over year, with maximum purchase budgets falling roughly $3,000 to $44,500 and half expecting their purchasing power to decline. Appetite shifted down-market across the board: CPO appeal is up seven points to 65%, recently used up four to 64%, and three-plus-year-old used up seven to 56%, with average mileage at purchase up 7,000 to about 57,000 miles. The top barriers to buying used are hidden defects at 58% and unclear vehicle history at 50%.</p>
-        <p class="means"><strong>What it means for us:</strong> A buyer sliding from new into CPO and then into older, higher-mileage used is a <strong>vAuto</strong> stocking problem before it is a sales problem &mdash; the money is in whether the store is buying in the price bands demand just moved to. The two stated barriers are also the pitch: hidden defects and murky history are exactly what <strong>iRecon</strong> documentation and merchandised history on an <strong>Autotrader</strong> listing exist to answer, and it's where <strong>CarGurus</strong> wins deals when a store doesn't.</p>
-        <div class="talk"><strong>Talk track:</strong> &ldquo;Your shoppers' budget just dropped three grand and their appetite for a 57,000-mile car went up. Let's look at whether your Provision stocking bands still match where the demand actually is, because stocking last year's price points into this year's buyer is how you end up with 60-day units.&rdquo;</div>
-        <p class="angle"><strong>LinkedIn angle:</strong> Two numbers from this study tell the whole 2027 story: budgets down $3,000, and willingness to buy a 57,000-mile car up 7,000 miles. The buyer didn't leave &mdash; they moved down a shelf. Short post on why reconditioning and history transparency just became front-end tools, not back-end costs.</p>
-        <p class="meta">Car Dealership Guy News &middot; November 30, 2026</p>
+        <h3><a href="https://cbtnews.com/kia-posts-record-nov-sales" target="_blank" rel="noopener noreferrer">Kia posts a record November on hybrids while Hyundai and Mazda slide</a></h3>
+        <p>Kia sold 72,727 vehicles in November, its best November ever, with hybrid sales up 56% and Sportage setting an all-time monthly record. Hyundai fell 11% to 66,226 as Tucson dropped 38%, though Palisade hit a record. Mazda fell 15.9%, with the CX-50 down 37%.</p>
+        <p class="meaning">What it means for us: hybrids are the hot used unit coming next. vAuto Stockwave and Conquest help dealers source them, and KBB values show what they are actually worth on trade.</p>
+        <p class="talk">Talk track: "Hybrid sales are jumping, so let's use vAuto to find the used hybrids your market is short on before everyone else goes looking."</p>
+        <p class="meta">CBT News · Dec 1, 2026</p>
       </article>
+    </div>
+  </section>
 
+  <section class="retail" aria-labelledby="h-retail">
+    <h2 class="cat-head" id="h-retail">Dealership &amp; Retail Tech</h2>
+    <div class="grid">
       <article class="card">
-        <h3><a href="https://www.cbtnews.com/nhtsa-proposes-two-year-delay/" target="_blank" rel="noopener noreferrer">NHTSA proposes two-year delay for automatic emergency braking mandate</a></h3>
-        <p>NHTSA proposed pushing the AEB compliance deadline for major automakers from September 2029 to September 2031, with small-volume and final-stage manufacturers moving to September 2032. The agency pointed to preliminary testing of 2025 model-year vehicles showing current systems struggle to consistently avoid contact at high speeds and in low light, with the administrator saying the technology "has not progressed as much as expected." The proposal is not final &mdash; existing deadlines stand while comments run for 60 days after Federal Register publication, and the Alliance for Automotive Innovation has warned some models could be pulled from sale without substantial changes.</p>
-        <p class="means"><strong>What it means for us:</strong> ADAS calibration volume is the fastest-growing line in a lot of service departments, and a two-year delay changes the slope of that forecast. Any dealer who has been building an ADAS bay business case around a 2029 cliff will ask whether to slow down &mdash; the honest answer is that the installed parc already on the road still needs calibration, so the <strong>Xtime</strong> capacity and effective-labor-rate conversation doesn't move with the mandate date.</p>
-        <p class="meta">CBT News &middot; November 30, 2026</p>
+        <h3><a href="https://www.cbtnews.com/autotrust-added-to-dealer-bottom-line" target="_blank" rel="noopener noreferrer">AutoTrust dealer alliance is pooling buying power, and software is on the list</a></h3>
+        <p>AutoTrust Dealer Alliance lets franchise dealers pool scale for better vendor, parts and lender terms while keeping control of their stores. It says it has 438 rooftops, with 162 more signing on, and is aiming for 600 by NADA. Planned programs include software and credit pulls, and one six-store member credits it with $250,000+ to the bottom line this year.</p>
+        <p class="meaning">What it means for us: buying groups are going to negotiate software as a block. Lead with what the whole Cox stack saves, like zero integration fees on Dealertrack DMS and one connected VinSolutions to Deal Central workflow, not the price of each piece.</p>
+        <p class="meta">CBT News · Dec 1, 2026</p>
       </article>
+    </div>
+  </section>
 
+  <section class="comp" aria-labelledby="h-comp">
+    <h2 class="cat-head" id="h-comp">Competitor Watch</h2>
+    <p class="note">No competitor story from an approved source cleared the 48-hour bar today.</p>
+  </section>
+
+  <section class="cox" aria-labelledby="h-cox">
+    <h2 class="cat-head" id="h-cox">Cox Automotive Ecosystem</h2>
+    <p class="note">Today's Cox headline is KBB's new Repair or Replace Advisor, featured as the Top Story above.</p>
+  </section>
+
+  <section class="mkt" aria-labelledby="h-mkt">
+    <h2 class="cat-head" id="h-mkt">Dealership Marketing &amp; Advertising</h2>
+    <div class="grid">
       <article class="card">
-        <h3><a href="https://www.cbtnews.com/nissan-mexico-tariff/" target="_blank" rel="noopener noreferrer">Nissan could boost Sentra, Kicks supply if Mexico tariff is cut</a></h3>
-        <p>Nissan's CEO said cutting the US tariff on Mexico-built vehicles from 25% to 15% would let the company ship more Sentra and Kicks to US dealers. The two models accounted for 194,852 US sales through September, more than a quarter of Nissan Group's US volume, and Nissan's Americas chairman put the current tariff cost at roughly $2,500 to $3,000 per vehicle. No deal is final; talks stalled in October and Mexico's president has said she hopes for agreement in December, with Mexican officials estimating an effective rate of 10&ndash;12% because the duty applies only to non-US content.</p>
-        <p class="means"><strong>What it means for us:</strong> This is the sub-$30,000 end of the market, which is exactly the shelf the affordability data says buyers are moving toward. If supply loosens in Q1, Nissan stores will be stocking into a demand band they've been short in &mdash; and that's a <strong>vAuto Provision</strong> conversation about pacing the new-car order bank against what their own used shelf is already doing.</p>
-        <p class="meta">CBT News &middot; November 30, 2026 &mdash; tariff change not final, resting on in-progress negotiations</p>
+        <span class="badge">📣 POST-WORTHY</span>
+        <h3><a href="https://www.cbtnews.com/dalership-ai-ads" target="_blank" rel="noopener noreferrer">Why AI is quietly gutting dealership ad budgets</a></h3>
+        <p>Disruptive Growth Solutions CEO David Spisak argues shoppers now ask AI which dealer to trust, and AI answers from reviews, a store's own content and how it actually operates. He cites Pew data showing clicks drop from 15% to 8% when an AI summary shows up. One Mitsubishi dealer he points to spends $54.18 in advertising per car sold, versus $400 to $800 at other stores he has seen.</p>
+        <p class="meaning">What it means for us: reputation is now a marketing channel. Dealer.com content that answers real shopper questions, plus Xtime and F&amp;I experiences that earn good reviews, do more for AI visibility than another DDC Advertising impression buy.</p>
+        <p class="talk">Talk track: "Ask ChatGPT who the best dealer in your town is, then read your last 50 reviews, because that is what AI is reading too."</p>
+        <p class="meaning">LinkedIn angle: One dealer spends $54 in ads per car. Plenty spend $400 to $800. Here's the kicker. AI is reading your reviews, not your banner ads.</p>
+        <p class="meta">CBT News · Dec 2, 2026</p>
       </article>
-
     </div>
   </section>
 
-  <section class="cat" id="retail-tech">
-    <h2>Dealership &amp; Retail Tech</h2>
+  <section class="ai" aria-labelledby="h-ai">
+    <h2 class="cat-head" id="h-ai">AI &amp; Technology</h2>
     <div class="grid">
-      <div class="pointer">
-        No standalone retail-tech story cleared the bar in this window. The one DMS development worth knowing &mdash; <a href="https://keyloop.com/blog/company/keyloop-agrees-to-acquire-stackcx" target="_blank" rel="noopener noreferrer">Keyloop buying AI call-intelligence vendor StackCX</a> &mdash; is covered under Competitor Watch below.
-      </div>
-    </div>
-  </section>
-
-  <section class="cat" id="competitor-watch">
-    <h2>Competitor Watch</h2>
-    <div class="grid">
-
       <article class="card">
-        <h3><a href="https://keyloop.com/blog/company/keyloop-agrees-to-acquire-stackcx" target="_blank" rel="noopener noreferrer">Keyloop agrees to acquire StackCX to help dealers maximise value from every customer call</a></h3>
-        <p>Keyloop agreed to acquire StackCX, a UK AI-native customer experience vendor whose call-to-workflow product captures and classifies inbound and outbound dealer calls, transcribes and summarizes them, reads intent and sentiment, qualifies leads, and writes back to CRM and lead systems. It also schedules follow-ups, coaches staff on call quality, and gives OEMs network-level visibility into call handling. Founded in February 2024, StackCX now covers more than 680 UK retail locations and 48 dealer groups with over 31,000 daily users and 50 million calls analyzed. Price was not disclosed; completion is subject to regulatory clearance expected in early 2027, and the technology stays available to non-Keyloop retailers.</p>
-        <p class="means"><strong>What it means for us:</strong> A DMS vendor buying call intelligence outright and folding it into its sales and service hubs is the same bundle logic we sell &mdash; and it's the argument against a dealer stitching <strong>myKaarma</strong> or a point call tool onto <strong>Dealertrack DMS</strong> from the outside. The detail to carry: StackCX writes qualified leads and follow-ups back into CRM automatically, which is the integration depth a dealer will now expect from <strong>VinSolutions</strong> rather than treat as a nice-to-have.</p>
-        <div class="talk"><strong>Talk track:</strong> &ldquo;The market is deciding that call handling belongs inside the DMS and CRM, not bolted on beside them. Let's walk your phone-ups from ring to VinSolutions record and see how many of them actually make it into a task someone owns.&rdquo;</div>
-        <p class="meta">Keyloop &middot; November 30, 2026 &mdash; UK-focused today; deal subject to regulatory clearance</p>
+        <h3><a href="https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/" target="_blank" rel="noopener noreferrer">Anthropic delays its next AI model and asks Congress for speed limits</a></h3>
+        <p>Anthropic CEO Dario Amodei says pretraining of the company's next model is pushed at least six weeks, from November to January, to tighten security and alignment. More than 100 technical staff are moving to safety work. He is also proposing laws that would block training or release of models past certain capability levels without matching safeguards.</p>
+        <p class="meaning">What it means for us: the biggest AI labs are now saying out loud that AI needs guardrails. Expect dealers to ask how AI in VinSolutions and Deal Central is checked, and keep the answer simple: a person stays in the loop on anything that touches a customer or a deal.</p>
+        <p class="meta">TechCrunch · Nov 30, 2026</p>
       </article>
-
     </div>
   </section>
-
-  <section class="cat" id="cox-ecosystem">
-    <h2>Cox Automotive Ecosystem</h2>
-    <div class="grid">
-      <div class="pointer">
-        &#8593; Today's Cox story is the day's biggest &mdash; <a href="https://www.prnewswire.com/news-releases/kelley-blue-book-launches-new-tool-to-help-drivers-decide-whether-to-repair-or-replace-their-vehicle-302953643.html" target="_blank" rel="noopener noreferrer">Kelley Blue Book's Repair or Replace Advisor</a> &mdash; and it's in the Top Story callout above.
-      </div>
-    </div>
-  </section>
-
-  <section class="cat" id="marketing">
-    <h2>Dealership Marketing &amp; Advertising</h2>
-    <div class="grid">
-      <div class="pointer">
-        Empty again today. The freshest agentic-commerce and ads material traced back to a Google Ads &amp; Commerce post from February, and everything else in this window came from SEO vendor blogs rather than a trusted outlet. Nothing here a dealer will raise on Monday.
-      </div>
-    </div>
-  </section>
-
-  <section class="cat" id="ai-technology">
-    <h2>AI &amp; Technology</h2>
-    <div class="grid">
-
-      <article class="card">
-        <h3><a href="https://www.globenewswire.com/news-release/2026/12/01/3412681/0/en/nvidia-and-us-technology-leaders-make-agents-faster-and-safer.html" target="_blank" rel="noopener noreferrer">NVIDIA and US technology leaders make agents faster and safer</a></h3>
-        <p>From GTC Washington, NVIDIA announced a package aimed squarely at enterprise agent governance: verified agent skills distributed through Anthropic Claude, OpenAI ChatGPT, Databricks, Cursor and Vercel marketplaces; a new Vera RTX PRO Server for agent workloads from Cisco, Dell, HPE and Lenovo expected in the first half of 2027; and OpenShell, an open-source secure runtime now hosted by the CNCF that lets organizations govern agents from outside their operating environment. OpenShell adopters named include Anthropic, CrowdStrike, Databricks, IBM, Palantir and ServiceNow, with permissioning across inference, tool use and system access plus policy enforcement and sign-in controls.</p>
-        <p class="means"><strong>What it means for us:</strong> The industry's center of gravity has moved from "can an agent do this" to "who authorized it and what can it touch" &mdash; which is the exact question a dealer principal asks before letting AI near customer records in <strong>VinSolutions</strong> or a structured deal in <strong>Deal Central</strong>. When a store compares us to a bolt-on like <strong>Impel</strong>, permissioning and audit trail are now part of the comparison, not a procurement afterthought.</p>
-        <p class="meta">NVIDIA &middot; December 1, 2026</p>
-      </article>
-
-    </div>
-  </section>
-
 </main>
 
-<footer class="foot">
-  <div class="foot-inner">
-    December 1, 2026 &middot; Curated by AI Research Desk
-  </div>
+<footer>
+  <p>Wednesday, December 2, 2026 · Curated by AI Research Desk</p>
 </footer>
 
 <script>
 (function(){
-  var KEY = "mssBriefingTheme";
-  var root = document.documentElement;
-  var btn = document.getElementById("themeToggle");
-  var stored = null;
-  try { stored = localStorage.getItem(KEY); } catch(e){}
-  function label(){
-    var dark = root.getAttribute("data-theme") === "dark";
-    btn.textContent = dark ? "Light mode" : "Dark mode";
-    btn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  var KEY='mssBriefingTheme', root=document.documentElement, btn=document.getElementById('themeToggle');
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    btn.textContent = t==='dark' ? 'Light mode' : 'Dark mode';
+    btn.setAttribute('aria-pressed', t==='dark' ? 'true' : 'false');
   }
-  if (stored === "dark" || stored === "light") { root.setAttribute("data-theme", stored); }
-  else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) { root.setAttribute("data-theme", "dark"); }
-  else { root.setAttribute("data-theme", "light"); }
-  label();
-  btn.addEventListener("click", function(){
-    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    try { localStorage.setItem(KEY, next); } catch(e){}
-    label();
+  var stored=null;
+  try{ stored=localStorage.getItem(KEY); }catch(e){}
+  if(stored!=='light' && stored!=='dark'){
+    stored = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  apply(stored);
+  btn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    apply(next);
+    try{ localStorage.setItem(KEY,next); }catch(e){}
   });
 })();
 </script>
-
 </body>
 </html>
