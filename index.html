@@ -3,385 +3,216 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Automotive AI Daily Briefing — 2026-12-04</title>
+<title>Automotive AI Daily Briefing — 2026-12-07</title>
 <style>
-  :root{
-    --bg:#f4f6f9;
-    --card:#ffffff;
-    --ink:#16203a;
-    --ink-soft:#4a566f;
-    --ink-faint:#6b7791;
-    --rule:#dde3ec;
-    --shadow:0 1px 2px rgba(16,32,64,.06),0 6px 18px rgba(16,32,64,.06);
-    --bottom-bg:#f0fdf9;
-    --bottom-line:#0f766e;
-    --bottom-ink:#0b5c55;
-    --top-bg:#fff7ed;
-    --top-line:#c2410c;
-    --top-ink:#9a3412;
-    --talk-bg:#eef4ff;
-    --talk-line:#1a3a6c;
-    --badge-bg:#fef3c7;
-    --badge-ink:#92400e;
-    --unconf-bg:#fee2e2;
-    --unconf-ink:#991b1b;
-    --c-market:#b45309;
-    --c-tech:#0e7490;
-    --c-comp:#b91c1c;
-    --c-cox:#1a3a6c;
-    --c-mktg:#6d28d9;
-    --c-ai:#047857;
+:root{
+  --bg:#f5f7fa; --card:#ffffff; --ink:#16203a; --muted:#55637d;
+  --rule:#d7dee8; --shadow:0 1px 3px rgba(16,32,60,.08);
+  --accent:#0f766e; --accent-bg:#eef6f5;
+  --top:#b45309; --top-bg:#fff7ed;
+  --badge:#6d28d9; --badge-bg:#f5f1ff;
+  --talk-bg:#f1f5fb; --talk-line:#1a3a6c;
+  --c-market:#b45309; --c-tech:#0e7490; --c-comp:#b91c1c;
+  --c-cox:#1a3a6c; --c-mktg:#6d28d9; --c-ai:#047857;
+  --btn:#ffffff1a; --btn-brd:#ffffff59;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0d1117; --card:#161b22; --ink:#e6edf3; --muted:#9aa7b8;
+    --rule:#2a3340; --shadow:0 1px 3px rgba(0,0,0,.5);
+    --accent:#5eead4; --accent-bg:#11302d;
+    --top:#fbbf24; --top-bg:#2e2410;
+    --badge:#c4b5fd; --badge-bg:#241c3a;
+    --talk-bg:#15202f; --talk-line:#7aa7e0;
+    --c-market:#fbbf24; --c-tech:#67e8f9; --c-comp:#fca5a5;
+    --c-cox:#93c5fd; --c-mktg:#c4b5fd; --c-ai:#6ee7b7;
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --bg:#0d1117;
-      --card:#161b25;
-      --ink:#e7ecf5;
-      --ink-soft:#aab6ca;
-      --ink-faint:#8795ad;
-      --rule:#283040;
-      --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);
-      --bottom-bg:#0b2b27;
-      --bottom-line:#2dd4bf;
-      --bottom-ink:#99f6e4;
-      --top-bg:#2e1a0c;
-      --top-line:#fb923c;
-      --top-ink:#fed7aa;
-      --talk-bg:#13203a;
-      --talk-line:#7aa7f0;
-      --badge-bg:#422006;
-      --badge-ink:#fcd34d;
-      --unconf-bg:#3f1416;
-      --unconf-ink:#fca5a5;
-      --c-market:#f59e0b;
-      --c-tech:#22d3ee;
-      --c-comp:#f87171;
-      --c-cox:#7aa7f0;
-      --c-mktg:#c4b5fd;
-      --c-ai:#34d399;
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#0d1117;
-    --card:#161b25;
-    --ink:#e7ecf5;
-    --ink-soft:#aab6ca;
-    --ink-faint:#8795ad;
-    --rule:#283040;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35);
-    --bottom-bg:#0b2b27;
-    --bottom-line:#2dd4bf;
-    --bottom-ink:#99f6e4;
-    --top-bg:#2e1a0c;
-    --top-line:#fb923c;
-    --top-ink:#fed7aa;
-    --talk-bg:#13203a;
-    --talk-line:#7aa7f0;
-    --badge-bg:#422006;
-    --badge-ink:#fcd34d;
-    --unconf-bg:#3f1416;
-    --unconf-ink:#fca5a5;
-    --c-market:#f59e0b;
-    --c-tech:#22d3ee;
-    --c-comp:#f87171;
-    --c-cox:#7aa7f0;
-    --c-mktg:#c4b5fd;
-    --c-ai:#34d399;
-  }
-
-  *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    font-size:16px;
-    line-height:1.55;
-  }
-  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-
-  header.masthead{
-    background:linear-gradient(135deg,#0b1f3a 0%,#1a3a6c 100%);
-    color:#fff;
-  }
-  .masthead-inner{
-    max-width:1180px;margin:0 auto;padding:26px 16px 24px;
-    display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;
-  }
-  .masthead h1{margin:0;font-size:1.6rem;line-height:1.25;letter-spacing:-.01em}
-  .masthead .date{margin:6px 0 0;font-size:.95rem;color:#c3d4ef}
-  #themeToggle{
-    flex:0 0 auto;
-    background:rgba(255,255,255,.12);
-    color:#fff;
-    border:1px solid rgba(255,255,255,.35);
-    border-radius:999px;
-    padding:7px 15px;
-    font-size:.82rem;
-    font-weight:600;
-    cursor:pointer;
-    font-family:inherit;
-  }
-  #themeToggle:hover{background:rgba(255,255,255,.22)}
-  #themeToggle:focus-visible{outline:2px solid #fff;outline-offset:2px}
-
-  main{padding:24px 0 10px}
-
-  .bottomline,.callout{
-    background:var(--card);
-    border-radius:10px;
-    box-shadow:var(--shadow);
-    padding:16px 18px;
-    margin:0 0 20px;
-  }
-  .bottomline{
-    background:var(--bottom-bg);
-    border-left:5px solid var(--bottom-line);
-  }
-  .bottomline .kicker{color:var(--bottom-ink)}
-  .bottomline p{margin:8px 0 0;color:var(--ink);font-size:1.02rem}
-  .callout.top{
-    background:var(--top-bg);
-    border-left:5px solid var(--top-line);
-  }
-  .callout.top .kicker{color:var(--top-ink)}
-  .kicker{
-    margin:0;font-size:.74rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
-  }
-  .callout.top h2{margin:8px 0 6px;font-size:1.22rem;line-height:1.3}
-  .callout.top h2 a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--top-line)}
-  .callout.top h2 a:hover{color:var(--top-ink)}
-  .callout.top p{margin:0 0 8px;color:var(--ink-soft)}
-
-  section.cat{margin:28px 0 0}
-  section.cat > h2{
-    margin:0 0 14px;
-    font-size:.86rem;
-    font-weight:800;
-    letter-spacing:.12em;
-    text-transform:uppercase;
-    color:var(--ink);
-    border-left:6px solid var(--rule);
-    padding:3px 0 3px 12px;
-  }
-  #automotive-market > h2{border-left-color:var(--c-market)}
-  #retail-tech > h2{border-left-color:var(--c-tech)}
-  #competitor-watch > h2{border-left-color:var(--c-comp)}
-  #cox-ecosystem > h2{border-left-color:var(--c-cox)}
-  #marketing > h2{border-left-color:var(--c-mktg)}
-  #ai-technology > h2{border-left-color:var(--c-ai)}
-
-  .grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-    gap:16px;
-  }
-  article.card{
-    background:var(--card);
-    border:1px solid var(--rule);
-    border-radius:10px;
-    box-shadow:var(--shadow);
-    padding:16px 17px;
-    display:flex;
-    flex-direction:column;
-    gap:9px;
-  }
-  article.card h3{margin:0;font-size:1.05rem;line-height:1.35}
-  article.card h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
-  article.card h3 a:hover{border-bottom-color:currentColor}
-  article.card h3 a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-  article.card p{margin:0;color:var(--ink-soft);font-size:.95rem}
-  .means{
-    font-style:italic;
-    color:var(--ink);
-    border-top:1px dashed var(--rule);
-    padding-top:9px;
-    font-size:.94rem;
-  }
-  .means strong{font-style:normal}
-  .talk{
-    background:var(--talk-bg);
-    border-left:4px solid var(--talk-line);
-    border-radius:6px;
-    padding:9px 11px;
-    font-style:italic;
-    font-size:.92rem;
-    color:var(--ink);
-  }
-  .talk strong{font-style:normal;font-weight:700}
-  .meta{
-    margin-top:auto;
-    font-size:.8rem;
-    color:var(--ink-faint);
-    letter-spacing:.01em;
-  }
-  .tags{display:flex;flex-wrap:wrap;gap:7px}
-  .badge,.unconf{
-    display:inline-block;
-    font-size:.7rem;
-    font-weight:800;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-    padding:3px 9px;
-    border-radius:999px;
-  }
-  .badge{background:var(--badge-bg);color:var(--badge-ink)}
-  .unconf{background:var(--unconf-bg);color:var(--unconf-ink)}
-  .angle{
-    font-size:.9rem;
-    color:var(--ink-soft);
-    border-top:1px dashed var(--rule);
-    padding-top:9px;
-  }
-  .angle strong{color:var(--ink)}
-  .pointer{
-    background:var(--card);
-    border:1px dashed var(--rule);
-    border-radius:10px;
-    padding:13px 16px;
-    font-size:.95rem;
-    color:var(--ink-soft);
-  }
-  .pointer a{color:var(--ink);font-weight:600}
-
-  footer.foot{
-    margin-top:36px;
-    border-top:1px solid var(--rule);
-    padding:20px 0 34px;
-    color:var(--ink-faint);
-    font-size:.86rem;
-  }
-  .foot-inner{max-width:1180px;margin:0 auto;padding:0 16px}
-  @media (max-width:480px){
-    .masthead h1{font-size:1.32rem}
-    .grid{grid-template-columns:1fr}
-  }
+}
+:root[data-theme="dark"]{
+  --bg:#0d1117; --card:#161b22; --ink:#e6edf3; --muted:#9aa7b8;
+  --rule:#2a3340; --shadow:0 1px 3px rgba(0,0,0,.5);
+  --accent:#5eead4; --accent-bg:#11302d;
+  --top:#fbbf24; --top-bg:#2e2410;
+  --badge:#c4b5fd; --badge-bg:#241c3a;
+  --talk-bg:#15202f; --talk-line:#7aa7e0;
+  --c-market:#fbbf24; --c-tech:#67e8f9; --c-comp:#fca5a5;
+  --c-cox:#93c5fd; --c-mktg:#c4b5fd; --c-ai:#6ee7b7;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+header.site{
+  background:linear-gradient(135deg,#0b1f3a 0%,#1a3a6c 100%);
+  color:#fff; padding:28px 20px;
+}
+.hwrap{max-width:1180px;margin:0 auto;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.htext{flex:1 1 320px}
+header.site h1{margin:0 0 4px;font-size:1.6rem;letter-spacing:-.01em}
+header.site p{margin:0;color:#c8d6ea;font-size:.95rem}
+#themeToggle{
+  background:var(--btn); color:#fff; border:1px solid var(--btn-brd);
+  border-radius:999px; padding:8px 16px; font-size:.85rem; cursor:pointer;
+  font-family:inherit;
+}
+#themeToggle:hover{background:#ffffff2e}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 8px}
+.bottomline{
+  background:var(--accent-bg); border:1px solid var(--rule);
+  border-left:6px solid var(--accent); border-radius:10px;
+  padding:16px 20px; margin:0 0 18px; box-shadow:var(--shadow);
+}
+.bottomline h2{margin:0 0 6px;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.bottomline p{margin:0;font-size:1.02rem}
+.callout.top{
+  background:var(--top-bg); border:1px solid var(--rule);
+  border-left:6px solid var(--top); border-radius:10px;
+  padding:16px 20px; margin:0 0 26px; box-shadow:var(--shadow);
+}
+.callout.top .label{
+  font-size:.78rem; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--top); font-weight:700; display:block; margin-bottom:6px;
+}
+.callout.top h3{margin:0 0 8px;font-size:1.22rem;line-height:1.3}
+.callout.top h3 a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--top)}
+.callout.top h3 a:hover{opacity:.78}
+section.cat{margin:0 0 26px}
+section.cat > h2{
+  font-size:.82rem; letter-spacing:.11em; text-transform:uppercase;
+  margin:0 0 12px; padding:3px 0 3px 12px; border-left:5px solid var(--rule);
+}
+#market > h2{border-left-color:var(--c-market);color:var(--c-market)}
+#tech > h2{border-left-color:var(--c-tech);color:var(--c-tech)}
+#comp > h2{border-left-color:var(--c-comp);color:var(--c-comp)}
+#cox > h2{border-left-color:var(--c-cox);color:var(--c-cox)}
+#mktg > h2{border-left-color:var(--c-mktg);color:var(--c-mktg)}
+#ai > h2{border-left-color:var(--c-ai);color:var(--c-ai)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+article.card{
+  background:var(--card); border:1px solid var(--rule); border-radius:10px;
+  padding:16px 18px; box-shadow:var(--shadow); display:flex; flex-direction:column;
+}
+article.card h3{margin:0 0 8px;font-size:1.06rem;line-height:1.32}
+article.card h3 a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+article.card h3 a:hover{border-bottom-color:currentColor}
+article.card p{margin:0 0 10px}
+.means{
+  font-style:italic; color:var(--ink); background:var(--accent-bg);
+  border-left:3px solid var(--accent); padding:9px 12px; border-radius:0 6px 6px 0;
+  margin:0 0 10px; font-size:.94rem;
+}
+.means strong{font-style:normal;color:var(--accent)}
+.talk{
+  font-style:italic; background:var(--talk-bg); border-left:3px solid var(--talk-line);
+  padding:9px 12px; border-radius:0 6px 6px 0; margin:0 0 10px; font-size:.94rem;
+}
+.talk strong{font-style:normal;color:var(--talk-line)}
+.src{margin:auto 0 0;font-size:.82rem;color:var(--muted)}
+.badge{
+  display:inline-block; background:var(--badge-bg); color:var(--badge);
+  border:1px solid var(--badge); border-radius:999px;
+  font-size:.7rem; letter-spacing:.07em; font-weight:700;
+  padding:3px 10px; margin:0 0 8px;
+}
+.angle{
+  font-size:.9rem; color:var(--muted); border-top:1px dashed var(--rule);
+  padding-top:8px; margin:2px 0 10px;
+}
+.angle strong{color:var(--badge)}
+.pointer,.empty{
+  color:var(--muted); font-size:.93rem; font-style:italic;
+  background:var(--card); border:1px dashed var(--rule);
+  border-radius:8px; padding:11px 14px; margin:0;
+}
+footer.site{
+  max-width:1180px; margin:0 auto; padding:18px 20px 36px;
+  color:var(--muted); font-size:.85rem; border-top:1px solid var(--rule);
+}
 </style>
 </head>
 <body>
 
-<header class="masthead">
-  <div class="masthead-inner">
-    <div>
-      <h1>&#128663; Automotive AI Daily Briefing</h1>
-      <p class="date">Friday, December 4, 2026</p>
+<header class="site">
+  <div class="hwrap">
+    <div class="htext">
+      <h1>🚗 Automotive AI Daily Briefing</h1>
+      <p>Monday, December 7, 2026 · Multi-Solution Sales</p>
     </div>
-    <button type="button" id="themeToggle" aria-label="Switch to dark theme">Dark mode</button>
+    <button id="themeToggle" type="button" aria-label="Switch to dark theme">Dark mode</button>
   </div>
 </header>
 
-<main class="wrap">
+<main>
 
   <div class="bottomline">
-    <p class="kicker">Bottom line</p>
-    <p>Prices hit a record while volume fell, and the gap between those two facts is the whole week. Average marketed price reached an all-time high of $52,925 even as Hyundai, Toyota and Ford all posted November declines &mdash; so the store that wins December isn't the one chasing units, it's the one stocking the segments that still turn and defending the gross it already has. Small sedans up 8.4% with a 61.8% turn rate is a <strong>vAuto</strong> instruction, not a headline, and the Toyota store holding 91% of its service plan buyers is where the margin actually lives when the front end thins out.</p>
+    <h2>Bottom line</h2>
+    <p>Today reads as one story told three ways: the customer is doing payment math, and the dealership is losing the deal on inventory and price integrity rather than on product. J.D. Power has sales satisfaction at a four-year low with "couldn't find the right vehicle" driving half of all walkouts, while Experian shows buyers trading down into smaller cars as the average new payment hits $773. Sell the week on stocking precision and on honoring the number you quoted — vAuto and Deal Central are the two conversations that move both metrics.</p>
   </div>
 
   <div class="callout top">
-    <p class="kicker">Top story &middot; Automotive Market</p>
-    <h2><a href="https://news.dealershipguy.com/p/small-sedans-see-largest-price-gains-in-2026" target="_blank" rel="noopener noreferrer">Small sedans see largest price gains in 2026</a></h2>
-    <p>Catalyst IQ data, indexing 99% of VIN inventory marketed to consumers, puts the average marketed price at an all-time high of $52,925 in October &mdash; up $1,646 (3.3%) since January. Small sedans led the year with an $2,052 gain (8.4%) and a 61.8% turn rate, and luxury sedans rose $4,028 (8%) on a 47.2% top-five turn rate. The other end moved the opposite way: full-size truck marketed prices fell $6,345 with $836 in discounts, luxury XL SUVs carry $1,268 in incentives, and discounts across all segments run $320 deeper than November 2025.</p>
-    <p class="means"><strong>What it means for us:</strong> Demand moved to the cheap end of the lot and the data says it's turning there. That's a direct <strong>vAuto Provision</strong> stocking-band conversation &mdash; a store still buying to last year's mix is sitting on full-size trucks while small sedans turn at 61.8% &mdash; and a <strong>KBB</strong> conversation about where the appraisal has to land to buy into that band profitably.</p>
-    <div class="talk"><strong>Talk track:</strong> &ldquo;Average marketed price just hit $52,925 and your truck money is going backwards while small sedans gained eight percent and turn at sixty-two. Let's pull your Provision bands and see whether you're stocked for where the demand actually went.&rdquo;</div>
-    <p class="meta">Car Dealership Guy News &middot; December 2, 2026</p>
+    <span class="label">Top story · Automotive Market</span>
+    <h3><a href="https://news.dealershipguy.com/p/sales-satisfaction-drops-to-a-four-year-low-for-new-vehicle-buyers" target="_blank" rel="noopener noreferrer">Sales satisfaction drops to a four-year low for new vehicle buyers</a></h3>
+    <p>Industry sales satisfaction fell 15 points to 787 on a 1,000-point scale in J.D. Power's 2026 U.S. Sales Satisfaction Index, the lowest reading since 2022. Premium brands averaged 804 and mass market 783. Not finding the right vehicle was the single largest reason shoppers left a store, accounting for 49% of rejections, and inventory ranked last among the study's index factors. Only 16% of buyers said they would return to a dealer who changed a price they had already promised.</p>
+    <span class="badge">📣 Post-worthy</span>
+    <p class="means"><strong>What it means for us.</strong> The two things dragging the score are the two things we sell against: the wrong cars on the lot and a number that moves between the quote and the box. That is a vAuto stocking conversation and a Deal Central conversation, not a CRM conversation — and it reframes how we open with any dealer whose SSI came in below segment average.</p>
+    <p class="angle"><strong>LinkedIn angle:</strong> Price integrity is now a measurable retention line item — 16% come back after you move the number. Write the post about what "customer first is a system not a slogan" looks like when the system is your desking tool.</p>
+    <p class="talk"><strong>Talk track.</strong> "Half the people who walked out of your store this year left because you didn't have the car, not because of your team — can we spend thirty minutes on how you're stocking versus what your market is actually asking for?"</p>
+    <p class="src">Car Dealership Guy · Dec 7, 2026 · underlying J.D. Power study released Dec 2, 2026</p>
   </div>
 
-  <section class="cat" id="automotive-market">
+  <section class="cat" id="market">
     <h2>Automotive Market</h2>
     <div class="grid">
 
       <article class="card">
-        <h3><a href="https://news.dealershipguy.com/p/hyundai-toyota-ford-see-sales-slip-in-november" target="_blank" rel="noopener noreferrer">Hyundai, Toyota, Ford see sales slip in November</a></h3>
-        <p>November US sales went backwards for most of the big names: Hyundai down 11% to 66,226, Ford down 8.9% to 150,255, Toyota down 8.1% to 195,508, and Mazda down 15.9% to 27,676. Three went the other way &mdash; Honda up 3.1% to 106,006, Kia up 1% to 72,727, and Subaru up 0.4% to 52,293.</p>
-        <p class="means"><strong>What it means for us:</strong> A store that lost 9% of its new volume has to make it up in turn and in used, which is where <strong>vAuto</strong> and the <strong>Autotrader</strong> merchandising conversation stop being optional. The split matters too &mdash; a Honda or Kia point grew through the same month, so the "it's the market" explanation only holds for some of your roster.</p>
-        <p class="meta">Car Dealership Guy News &middot; December 2, 2026</p>
+        <h3><a href="https://news.dealershipguy.com/p/smaller-cars-gain-ground-on-suvs-in-new-vehicle-financing-as-affordability-pressures-grow-according" target="_blank" rel="noopener noreferrer">Smaller cars gain ground on SUVs in new-vehicle financing, Experian finds</a></h3>
+        <p>Sedans, coupes and hatchbacks rose to 17.62% of new-vehicle financing in Q3 2026 from 16.99% a year earlier, while SUVs and CUVs slipped to 62.67% from 63.63%, according to Experian's State of the Automotive Finance Market Report. The average new-vehicle payment climbed to $773 from $748 and the average new loan rose $1,773 to $43,898. New small cars averaged the lowest payment in either market at $546. Credit unions grew share to 22.46% while banks and captives both gave ground.</p>
+        <p class="means"><strong>What it means for us.</strong> A 60-basis-point shift in body style is a stocking signal before it is a sales signal, and vAuto Provision is where a dealer sees it first. Pair it with Dealertrack on the lender mix — credit unions taking share from captives changes which deals get bought, and it changes what Deal Central should be surfacing on the payment grid.</p>
+        <p class="talk"><strong>Talk track.</strong> "Your market's average new payment just went to $773 and buyers are voting for the $546 car — how much of your stocking plan is still built around last year's SUV mix?"</p>
+        <p class="src">Car Dealership Guy · Dec 7, 2026</p>
       </article>
 
       <article class="card">
-        <h3><a href="https://cbtnews.com/stellantis-cost-cuts-to-go-deeper" target="_blank" rel="noopener noreferrer">Stellantis cost cuts to go deeper as chip and material prices climb</a></h3>
-        <p>CEO Antonio Filosa told investors Stellantis will take a harder line on fixed costs and push investment toward core brands, standing by a positive industrial free cash flow target for 2027. At least 40% of a planned &euro;6 billion in annual efficiencies should be in place by the end of 2026. Q3 industrial free cash flow was negative &euro;4 billion with a narrowed &euro;453 million net loss; North America swung to &euro;64 million in adjusted operating income from a &euro;475 million loss, but on a 0.4% margin. The turnaround prioritizes Jeep, Ram, Peugeot and Fiat, with three new Chrysler SUVs; UBS cut the stock to sell and shares are down roughly two-thirds this year.</p>
-        <p class="means"><strong>What it means for us:</strong> CDJR dealers reading a 0.4% North America margin will hear "support is getting thinner" and start asking what they control. That is the opening for the <strong>Dealertrack DMS</strong> expense-visibility conversation and for <strong>vAuto</strong> on used, because a Jeep or Ram store that can't count on co-op and incentive generosity has to make its own gross.</p>
-        <p class="meta">CBT News &middot; December 4, 2026</p>
+        <h3><a href="https://news.dealershipguy.com/p/rivian-cuts-2026-r1-prices-by-up-to-8-000-raises-2027-financing-rates" target="_blank" rel="noopener noreferrer">Rivian cuts 2026 R1 prices by up to $8,000, raises 2027 financing rates</a></h3>
+        <p>Rivian took $8,000 off the 2026 R1 Quad and $2,000 off Dual Large, Dual Max and Tri builds, with order and delivery required by December 31. At the same time it moved several 2027 R1 Premium and Performance models to a single 3.99% rate, up from 1.99% on Performance after a November cut. On a $102,885 2027 R1T Performance that swing adds roughly $93 a month, about $5,600 over a 60-month term. The entry 2026 Dual Standard and the R2 are excluded from both.</p>
+        <p class="means"><strong>What it means for us.</strong> Old model year gets cheaper while the new one gets more expensive to finance — the same squeeze playing out across franchise lots at year end. Dealer.com merchandising has to carry the payment story, not the MSRP story, and Deal Central is where a shopper sees that a $5,600 rate difference outweighs a sticker discount.</p>
+        <p class="talk"><strong>Talk track.</strong> "Your December offers and your 2027 rate sheet are pulling in opposite directions — is your website showing shoppers the payment, or are you making them do that math themselves?"</p>
+        <p class="src">Car Dealership Guy · Dec 7, 2026</p>
       </article>
-
-      <div class="pointer">
-        &#8593; The day's biggest market story &mdash; <a href="https://news.dealershipguy.com/p/small-sedans-see-largest-price-gains-in-2026" target="_blank" rel="noopener noreferrer">record marketed prices and small sedans leading the year's gains</a> &mdash; is in the Top Story callout above.
-      </div>
 
     </div>
   </section>
 
-  <section class="cat" id="retail-tech">
+  <section class="cat" id="tech">
     <h2>Dealership &amp; Retail Tech</h2>
-    <div class="grid">
-
-      <article class="card">
-        <div class="tags"><span class="badge">&#128227; Post-worthy</span></div>
-        <h3><a href="https://www.cbtnews.com/91-of-service-plan-nick-latino/" target="_blank" rel="noopener noreferrer">How one Toyota store keeps 91% of its service plan buyers coming back</a></h3>
-        <p>Parkway Toyota's fixed ops director, Nick Latino, says the store retains 91% of its service plan customers by pitching its Parkway Care Plan the moment a customer burns the last free maintenance code. Plans sell mostly online at a discount and the store is happy to break even on them, because the point is the return visit &mdash; it reports 30% to 40% more customers coming back, each visit an upsell as the car ages. A Heritage Plan covers vehicles seven years old or past 60,000 miles and carries over if the car is wrecked or sold; a Data Clover platform tracks op codes so advisors can show what's left and sell the next plan. Plans are sold only through service, never F&amp;I, so the customer has to come back to use them. Latino estimates dealers averaged about $250,000 in losses with ToyotaCare when customers skipped early visits.</p>
-        <p class="means"><strong>What it means for us:</strong> Every mechanic of this playbook &mdash; op-code tracking, plan status visible to the advisor, the pitch timed to the last free service &mdash; is an <strong>Xtime</strong> conversation, and the store here is paying <strong>Data Clover</strong> to do part of what Xtime already touches. Selling the plan in service rather than F&amp;I is the detail to carry into a fixed-ops discussion, because it changes who owns the retention number.</p>
-        <div class="talk"><strong>Talk track:</strong> &ldquo;This store breaks even on the plan on purpose and gets 30 to 40 percent more cars back through the lane. Let's look at whether Xtime is showing your advisors which op codes are left, because that's the whole trick &mdash; the pitch happens at the last free service or it doesn't happen.&rdquo;</div>
-        <p class="angle"><strong>LinkedIn angle:</strong> A store that breaks even on its service plans on purpose keeps 91% of those customers. The plan isn't the product, the return visit is. Short post on why fixed ops stopped being a cost center the day someone decided not to make money on the thing that brings people back.</p>
-        <p class="meta">CBT News &middot; December 2, 2026 &mdash; figures self-reported by the dealership, not independently verified</p>
-      </article>
-
-    </div>
+    <p class="empty">Nothing cleared the 48-hour window from a trusted outlet. The J.D. Power inventory and price-transparency findings in the top story are the closest thing to a retail-tech story today.</p>
   </section>
 
-  <section class="cat" id="competitor-watch">
+  <section class="cat" id="comp">
     <h2>Competitor Watch</h2>
-    <div class="grid">
-      <div class="pointer">
-        Empty today. Searches across CDK, Reynolds, CarGurus, Carvana, Tekion, Impel, myKaarma and DriveCentric surfaced nothing inside the window &mdash; the strongest candidate, Carvana's nationwide CDJR push, dates to October 18.
-      </div>
-    </div>
+    <p class="empty">No fresh, verifiable item in the window. The Tekion v. CDK sanctions ruling surfaced repeatedly in search but dates to December 2 and was dropped on freshness.</p>
   </section>
 
-  <section class="cat" id="cox-ecosystem">
+  <section class="cat" id="cox">
     <h2>Cox Automotive Ecosystem</h2>
-    <div class="grid">
-      <div class="pointer">
-        Nothing new. The Cox newsroom has not posted since November 18, when VinSolutions added personalized video inside CRM workflows and KBB founder Les Kelley was named to the Automotive Hall of Fame. Third quiet day in a row here.
-      </div>
-    </div>
+    <p class="empty">The Cox Automotive newsroom has published nothing new since November 18 — four briefings running. The most recent brand item remains the Kelley Blue Book Repair or Replace Advisor launch on December 1, outside the window.</p>
   </section>
 
-  <section class="cat" id="marketing">
+  <section class="cat" id="mktg">
     <h2>Dealership Marketing &amp; Advertising</h2>
-    <div class="grid">
-
-      <article class="card">
-        <h3><a href="https://www.cbtnews.com/marketing-partners/" target="_blank" rel="noopener noreferrer">What dealers should demand from marketing partners heading into 2027</a></h3>
-        <p>Force Marketing CEO John Fitzpatrick argues that with volume tightening and grosses shrinking, dealers should be auditing partners now rather than waiting for the February NADA Show. His checklist: OEM certifications that keep a growing group compliant and get co-op money spent before it expires, accountability tied to sales, repair orders and inventory turn rather than buried metrics, and AI that can actually launch and adjust offers across search, email, direct mail and connected TV. He also makes a retention point &mdash; the best stores put service in the same conversation as sales and F&amp;I, because independent shops are taking the work and OEM programs often miss cross-brand owners.</p>
-        <p class="means"><strong>What it means for us:</strong> This is a competitor's CEO publicly setting the evaluation criteria your dealers will use in January, and co-op plus recall outreach plus speed-to-market is exactly the ground <strong>Dealer.com</strong> has to defend against <strong>Force Marketing</strong> and <strong>PureCars</strong>. The cross-brand retention gap he names is the part to take seriously &mdash; it's a real hole in OEM programs and a reason to bring <strong>Xtime</strong> into a marketing review rather than leaving it in fixed ops.</p>
-        <div class="talk"><strong>Talk track:</strong> &ldquo;Your agency review is going to happen in January whether we're in the room or not. Let's do it in December instead and start with two numbers &mdash; how much co-op you're going to leave on the table, and what your DDC spend did to repair orders, not just leads.&rdquo;</div>
-        <p class="meta">CBT News &middot; December 3, 2026 &mdash; argument and certification counts come from one vendor's CEO, not independently verified</p>
-      </article>
-
-    </div>
+    <p class="empty">Searches returned only content farms, agency ranking listicles and aggregator digests. Nothing on-tier, nothing citable.</p>
   </section>
 
-  <section class="cat" id="ai-technology">
+  <section class="cat" id="ai">
     <h2>AI &amp; Technology</h2>
-    <div class="grid">
-
-      <article class="card">
-        <h3><a href="https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/" target="_blank" rel="noopener noreferrer">Dew's new web browser is an Arc alternative with AI agents</a></h3>
-        <p>With The Browser Company shutting Arc down this month, Dew launched as an alternative built by the founder of the Y Combinator-backed SigmaOS. Beyond the Arc-style sidebar, workspaces and split tabs, it ships a research agent that can operate the browser on the user's behalf, sorts tabs and downloads automatically, and exposes its own CLI and MCP so a page can be handed to an agent as context. Free tier includes 500 AI credits a month, paid starts at $20 for 2,000, and users can plug in their own models. Mac-only on Apple Silicon for now, with plans to open-source.</p>
-        <p class="means"><strong>What it means for us:</strong> An agent that drives a real browser is a shopper who never sees your VDP the way you built it &mdash; it reads structure, price and availability. That makes <strong>Dealer.com</strong> page structure and <strong>Autotrader</strong> listing data an agent-readability question, not just an SEO one, and it is the concrete version of the "AI is picking the dealer" argument a dealer heard this week.</p>
-        <p class="meta">TechCrunch &middot; December 3, 2026</p>
-      </article>
-
-    </div>
+    <p class="empty">No Tier 1 or Tier 3 article published inside the window. The F5–Zenity AI-agent security acquisition was the week's notable item but was announced December 3.</p>
   </section>
 
 </main>
 
-<footer class="foot">
-  <div class="foot-inner">
-    December 4, 2026 &middot; Curated by AI Research Desk
-  </div>
+<footer class="site">
+  Monday, December 7, 2026 · Curated by AI Research Desk
 </footer>
 
 <script>
@@ -408,6 +239,5 @@
   });
 })();
 </script>
-
 </body>
 </html>
